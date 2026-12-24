@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>first steps dom</title>
+    <style>
+        body {
+            background: aquamarine;
+            color: white;
+            font: normal 18pt arial;
+        }
+    </style>
+</head>
+<body>
+    <h1>starting to learn dom</h1>
+    <p>result is here</p>
+    <div id="msg">click here</div>
+    <p>learning to use <strong>dom</strong> in js</p>
+    <script>
+        var corpo = window.document.body
+        var p1 = window.document.getElementsByTagName('p')[0]
+        p1.style.color = 'red'
+        /*corpo.style.background = 'black'
+        document.write(p1.innerHTML)
+        var d = window.document.getElementById('msg')
+        d.style.background = 'green'
+        d.innerText = 'im waiting here for you'
+       window.document.getElementById('msg').innerText = 'goodbye'*/
+       var d = window.document.querySelector('div#msg')
+       d.style.background = 'purple'
+    </script>
+</body>
+</html>
