@@ -1,0 +1,43 @@
+body{
+    background: lightseagreen;
+    font: normal 15pt sans-serif;
+}
+header{
+    color: white;
+    text-align: center;
+}
+section{
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 500px;
+    margin: auto;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+}
+div{
+    text-align: center;
+}
+#limao{
+    position: relative;
+    top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 40%;
+    gap: 5px;
+}
+#resu{
+    width: 150px;
+}
+#butt{
+    width: auto;
+    align-self: flex-start;
+}
+footer{
+    position: relative;
+    top: 10px;
+    color: white;
+    text-align: center;
+    font-style: italic;
+
+}
