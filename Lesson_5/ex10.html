@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>driver</title>
+</head>
+<body>
+    <h1>system of fines</h1>
+    car's speed: <input type="number" name="txtsp" id="txtsp">
+    <input type="button" value="send" onclick="math()">
+    <div id="res">
+
+    </div>
+    <script>
+        
+
+        function math(){
+            var spd = window.document.getElementById('txtsp')
+            var res = window.document.querySelector('div#res')
+            var n1 = Number(txtsp.value)
+            res.innerHTML = `<p>your current speed is <b>${n1} km/h</b></p>`
+            if(n1 > 80){
+                res.innerHTML += '<p>you were fined for breaking the speed limit</p>'
+            }
+            res.innerHTML += 'drive safe'
+        }
+    </script>
+</body>
+</html>

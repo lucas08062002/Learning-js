@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>American or foreigner?</title>
+
+    <style>
+        body {
+            background: lightgrey;
+        }
+
+        #pergunta {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            margin: 20px;
+        }
+
+        #pergunta p {
+            text-align: center;
+            font-size: 22px;
+            font-family: sans-serif;
+        }
+
+        img {
+            display: block;
+            margin: auto;
+            max-width: 100%;
+        }
+
+        .alternativas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px auto;
+            width: 90%;
+        }
+
+        .alt {
+            padding: 25px;
+            text-align: center;
+            color: white;
+            font-size: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .alt:hover {
+            filter: brightness(0.85);
+        }
+
+        .alt.selecionada {
+            border: 4px solid black;
+        }
+
+        .alt1 { background-color: #3498db; }
+        .alt2 { background-color: #e74c3c; }
+        .alt3 { background-color: #2ecc71; }
+        .alt4 { background-color: #9b59b6; }
+
+        #enviar {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 35px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        #resultado {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            text-align: center;
+            font-size: 24px;
+            font-family: sans-serif;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="pergunta">
+        <p>you are living in the USA... but i want to know which country did you come from?</p>
+    </div>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg"
+         alt="american flag" width="500">
+
+    <div class="alternativas">
+
+        <div class="alt alt1" onclick="seleciona(this)">
+            Brazil
+        </div>
+
+        <div class="alt alt2" onclick="seleciona(this)">
+            Mexico
+        </div>
+
+        <div class="alt alt3" onclick="seleciona(this)">
+            Canada
+        </div>
+
+        <div class="alt alt4" onclick="seleciona(this)">
+            United States
+        </div>
+
+    </div>
+
+    <button id="enviar" onclick="enviarResposta()">
+        Send
+    </button>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        let resposta = "";
+
+        function seleciona(elemento) {
+
+            // Remove a seleção anterior
+            document.querySelectorAll(".alt").forEach(opcao => {
+                opcao.classList.remove("selecionada");
+            });
+
+            // Adiciona a seleção atual
+            elemento.classList.add("selecionada");
+
+            // Guarda a classe da alternativa escolhida
+            resposta = elemento.classList[1];
+
+            // Limpa o resultado anterior
+            document.getElementById("resultado").innerHTML = "";
+
+        }
+
+        function enviarResposta() {
+
+            let resultado = document.getElementById("resultado");
+
+            if (resposta === "") {
+                resultado.innerHTML = "Select an alternative!";
+                return;
+            }
+
+            if (resposta === "alt1" ||
+                resposta === "alt2" ||
+                resposta === "alt3") {
+
+                resultado.innerHTML = "You are a foreigner.";
+
+            } else if (resposta === "alt4") {
+
+                resultado.innerHTML = "You are American.";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
