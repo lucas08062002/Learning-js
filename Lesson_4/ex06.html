@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>events dom</title>
+    <style>
+        div#area {
+            font: normal 20pt arial;
+            background: green;
+            color: white;
+            width: 200px;
+            height: 200px;
+            line-height: 200px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="area"><!--onclick="mclick()" onmouseover="enter()" onmouseout="out()"-->
+        interact
+    </div>
+
+    <script>
+         var area = window.document.getElementById('area')
+         area.addEventListener('click', click)
+         area.addEventListener('mouseover', enter)
+         area.addEventListener('mouseout', left)
+        function click(){
+            area.innerText = "clicked"
+            area.style.background = "red"
+        }
+        function enter(){
+            area.innerText = "entered"
+        }
+        function left(){
+            area.innerText = "left"
+            area.style.background = "green"
+        }
+    </script>
+</body>
+</html>

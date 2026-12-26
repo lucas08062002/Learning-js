@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>adding numbers</title>
+    <style>
+        body{
+            font: normal 20pt arial;
+        }
+        input{
+            font: normal 20pt arial;
+            width: 100px;
+        }
+        div#res{
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>adding values</h1>
+    <input type="number" name="n1" id="n1">+
+    <input type="number" name="n2" id="n2">
+    <input type="button" value="send" onclick="add1()">
+    <div id="res">Result</div>
+    <script>
+        function add1(){
+            var tn1 = window.document.getElementById('n1')
+            var tn2 = window.document.querySelector('input#n2')
+            var res = window.document.getElementById('res')
+            var nu = Number(tn1.value)
+            var nu2 = Number(tn2.value)
+            var s = nu + nu2
+            res.innerHTML =  `the result between ${nu} and ${nu2} is equal <strong>${s}</strong>`
+        }
+    </script>
+</body>
+</html>
